@@ -153,7 +153,8 @@
       const pr = container.parentElement.getBoundingClientRect();
       barra.style.display = "flex";
       barra.style.left = Math.max(4, atual.rect.left - pr.left) + "px";
-      barra.style.top = (atual.rect.top - pr.top - 44) + "px";
+      // abaixo da seleção: acima dela o navegador (minimenu do Edge, extensões) desenha as próprias opções
+      barra.style.top = (atual.rect.bottom - pr.top + 8) + "px";
     }, 10));
     document.addEventListener("mousedown", (e) => { if (!barra.contains(e.target)) esconder(); });
   }

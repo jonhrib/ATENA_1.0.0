@@ -137,6 +137,9 @@ table.tabela { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .tabela td { border-bottom: 1px solid var(--borda); padding: 8px 10px; vertical-align: top; }
 .tabela tr:hover td { background: #fafcfc; }
 .tabela .num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabela-ajuste { overflow-x: auto; }
+.acoes-coluna { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.acoes-coluna .btn { justify-content: center; white-space: nowrap; }
 .rolagem { overflow: auto; max-height: 560px; border: 1px solid var(--borda); border-radius: 8px; }
 .rolagem table.tabela th { z-index: 1; }
 

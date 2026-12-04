@@ -6,12 +6,12 @@
 A fase só é considerada concluída quando você a registrar como concluída em <a href="{{ url_for('analise', uid=uid) }}">Análise temática</a>.</p></div></div>
 <div class="grade g-lado">
 <div class="cartao"><h2>Corpus</h2>
-<table class="tabela"><thead><tr><th>Documento</th><th>Participante</th><th>Situação</th><th class="num">Leituras integrais</th><th class="num">Fragmentos</th><th></th></tr></thead><tbody>
+<div class="tabela-ajuste"><table class="tabela"><thead><tr><th>Documento</th><th>Participante</th><th>Situação</th><th class="num">Leituras integrais</th><th class="num">Fragmentos</th><th></th></tr></thead><tbody>
 {% for d in lista %}<tr><td>{{ d.codigo }} — {{ d.titulo }}</td><td class="mono">{{ d.participante_codigo or '—' }}</td><td>{{ situacao(d.situacao, d.situacao_rotulo) }}</td>
 <td class="num">{{ leituras|selectattr('documento_id','equalto',d.id)|selectattr('tipo','equalto','leitura_integral')|list|length }}</td><td class="num">{{ d.n_fragmentos }}</td>
-<td style="white-space:nowrap">{% if d.versao_numero %}<a class="btn pq" href="{{ url_for('editor', uid=uid, did=d.id, modo='leitura') }}">{{ icone('entrevistas') }}Ler</a>
-<a class="btn sec pq" href="{{ url_for('editor', uid=uid, did=d.id, modo='codificar') }}">Codificar</a>{% else %}<a class="btn sec pq" href="{{ url_for('anonimizacao', uid=uid, did=d.id) }}">Anonimizar primeiro</a>{% endif %}</td></tr>
-{% else %}<tr><td colspan="6">{{ vazio('Nenhuma entrevista ainda.') }}</td></tr>{% endfor %}</tbody></table>
+<td><div class="acoes-coluna">{% if d.versao_numero %}<a class="btn pq" href="{{ url_for('editor', uid=uid, did=d.id, modo='leitura') }}">{{ icone('entrevistas') }}Ler</a>
+<a class="btn sec pq" href="{{ url_for('editor', uid=uid, did=d.id, modo='codificar') }}">Codificar</a>{% else %}<a class="btn sec pq" href="{{ url_for('anonimizacao', uid=uid, did=d.id) }}">Anonimizar primeiro</a>{% endif %}</div></td></tr>
+{% else %}<tr><td colspan="6">{{ vazio('Nenhuma entrevista ainda.') }}</td></tr>{% endfor %}</tbody></table></div>
 <h3 style="margin-top:16px">Registro de leituras</h3>
 <div class="rolagem" style="max-height:220px"><table class="tabela"><tbody>{% for l in leituras if l.tipo == 'leitura_integral' %}<tr><td class="suave">{{ data(l.criado_em) }}</td><td>{{ l.codigo }}</td><td class="suave">{{ l.observacao }}</td></tr>
 {% else %}<tr><td class="suave">Nenhuma leitura integral registrada.</td></tr>{% endfor %}</tbody></table></div></div>
