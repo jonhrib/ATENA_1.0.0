@@ -1,4 +1,4 @@
-# ATENA — Ambiente de Trabalho para Exploração e Análise Temática
+# ATENA | Ambiente de Trabalho para Exploração e Análise Temática
 
 Software **local** de apoio à pesquisa qualitativa, do documento bruto ao relatório final, seguindo a
 **análise temática de Braun e Clarke (2006)**. Funciona inteiramente no computador do pesquisador, sem
